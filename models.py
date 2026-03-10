@@ -14,7 +14,7 @@ class Question(models.Model):
     text = models.TextField()
     order = models.PositiveIntegerField(default=0)
 
-    class Meta:  # ?
+    class Meta:
         ordering = ["order"]
         unique_together = [("poll", "order")]
 
@@ -26,7 +26,7 @@ class AnswerOption(models.Model):
     text = models.CharField(max_length=255)
     order = models.PositiveIntegerField(default=0)
 
-    class Meta:  # ?
+    class Meta:
         ordering = ["order"]
         unique_together = [("poll", "order")]
 
