@@ -28,7 +28,7 @@ class AnswerOption(models.Model):
 
     class Meta:
         ordering = ["order"]
-        unique_together = [("poll", "order")]
+        unique_together = [("question", "order")]
 
 
 class PollSession(models.Model):
@@ -50,3 +50,7 @@ class UserAnswer(models.Model):
 
     class Meta:
         unique_together = [("session", "question")]
+        indexes = [
+            models.Index(fields=["question", "selected_option"]),
+            models.Index(fields=["session"]),
+        ]

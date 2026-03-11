@@ -14,18 +14,18 @@ def next_question(request, poll_id):
     question = (
         Question.objects.filter(poll=poll)
         .exclude(id__in=answered_ids)
-        .prefetch_related("options")
         .order_by("order")
         .first()
     )
 
     if question is None:
-        return JsonResponse({"completed": True})
+        return JsonResponse({"completed": True, "question": None})
+
+    options = list(question.options.order_by("order").values("id", "text"))
 
     return JsonResponse(
         {
-            "id": question.id,
-            "text": question.text,
-            "options": [{"id": q.id, "text": q.text} for q in question.options.all()],
+            "completed": False,
+            "question": {"id": question.id, "text": question.text, "options": options},
         }
     )
